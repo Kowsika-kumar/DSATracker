@@ -1,0 +1,76 @@
+package com.example.demo.dto.request;
+
+public class ProblemRequest {
+    private String title;
+    private String description;
+    private String difficulty;
+    private Long topicId;
+    private String leetcodeLink;
+    private String gfgLink;
+    private String videoSolutionLink;
+    private String editorialLink;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
+    }
+
+    public Long getTopicId() {
+        return topicId;
+    }
+
+    public void setTopicId(Long topicId) {
+        this.topicId = topicId;
+    }
+
+    public String getLeetcodeLink() {
+        return leetcodeLink;
+    }
+
+    public void setLeetcodeLink(String leetcodeLink) {
+        this.leetcodeLink = leetcodeLink;
+    }
+
+    public String getGfgLink() {
+        return gfgLink;
+    }
+
+    public void setGfgLink(String gfgLink) {
+        this.gfgLink = gfgLink;
+    }
+
+    public String getVideoSolutionLink() {
+        return videoSolutionLink;
+    }
+
+    public void setVideoSolutionLink(String videoSolutionLink) {
+        this.videoSolutionLink = videoSolutionLink;
+    }
+
+    public String getEditorialLink() {
+        return editorialLink;
+    }
+
+    public void setEditorialLink(String editorialLink) {
+        this.editorialLink = editorialLink;
+    }
+}
