@@ -65,6 +65,12 @@ public class UserService implements UserDetailsService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with username: " + username));
         return UserMapper.toResponse(user);
     }
+    
+    @Transactional(readOnly = true)
+    public User getUserEntityByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with username: " + username));
+    }
 
     @Transactional(readOnly = true)
     public List<UserResponse> getAllUsers() {

@@ -59,10 +59,7 @@ public class Problem {
     private List<UserProgress> userProgressList;
 
     @OneToMany(mappedBy = "problem", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Discussion> discussions;
-
-    @OneToMany(mappedBy = "problem", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SheetProblem> sheetProblems;
+    private List<ProblemCompany> problemCompanies;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

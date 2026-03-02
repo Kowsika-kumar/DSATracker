@@ -4,6 +4,8 @@ import com.example.demo.dto.request.ProblemRequest;
 import com.example.demo.dto.response.ProblemResponse;
 import com.example.demo.entity.Problem;
 
+import java.util.stream.Collectors;
+
 public class ProblemMapper {
 
     public static Problem toEntity(ProblemRequest request) {
@@ -30,6 +32,16 @@ public class ProblemMapper {
         response.setGfgLink(problem.getGfgLink());
         response.setVideoSolutionLink(problem.getVideoLink());
         response.setEditorialLink(problem.getSolutionLink());
+        
+        // Extract company names from problem companies
+        if (problem.getProblemCompanies() != null) {
+            response.setCompanies(
+                problem.getProblemCompanies().stream()
+                    .map(pc -> pc.getCompany().getCompanyName())
+                    .collect(Collectors.toList())
+            );
+        }
+        
         return response;
     }
 

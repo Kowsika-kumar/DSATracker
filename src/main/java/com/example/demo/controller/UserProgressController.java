@@ -2,7 +2,9 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.request.UserProgressRequest;
 import com.example.demo.dto.response.UserProgressResponse;
+import com.example.demo.entity.User;
 import com.example.demo.service.UserProgressService;
+import com.example.demo.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -14,11 +16,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/progress")
-@CrossOrigin(origins = "*")
 public class UserProgressController {
 
     @Autowired
     private UserProgressService userProgressService;
+    
+    @Autowired
+    private UserService userService;
 
     @PostMapping
     @PreAuthorize("isAuthenticated()")
@@ -26,10 +30,25 @@ public class UserProgressController {
             @Valid @RequestBody UserProgressRequest request,
             Authentication authentication
     ) {
-        // Get user ID from authentication (you'll need to implement this)
-        Long userId = 1L; // TODO: Extract from JWT token
-        UserProgressResponse response = userProgressService.updateProgress(userId, request);
+        // Get user from authentication
+        String username = authentication.getName();
+        User user = userService.getUserEntityByUsername(username);
+        
+        UserProgressResponse response = userProgressService.updateProgress(user.getUserId(), request);
         return ResponseEntity.ok(response);
+    }
+    
+    @GetMapping
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<List<UserProgressResponse>> getCurrentUserProgress(
+            Authentication authentication
+    ) {
+        // Get user from authentication
+        String username = authentication.getName();
+        User user = userService.getUserEntityByUsername(username);
+        
+        List<UserProgressResponse> progress = userProgressService.getUserProgress(user.getUserId());
+        return ResponseEntity.ok(progress);
     }
 
     @GetMapping("/user/{userId}")

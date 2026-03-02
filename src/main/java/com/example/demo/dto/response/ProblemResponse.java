@@ -1,5 +1,7 @@
 package com.example.demo.dto.response;
 
+import java.util.List;
+
 public class ProblemResponse {
     private Long id;
     private String title;
@@ -11,6 +13,7 @@ public class ProblemResponse {
     private String gfgLink;
     private String videoSolutionLink;
     private String editorialLink;
+    private List<String> companies;
 
     public Long getId() {
         return id;
@@ -90,5 +93,13 @@ public class ProblemResponse {
 
     public void setEditorialLink(String editorialLink) {
         this.editorialLink = editorialLink;
+    }
+
+    public List<String> getCompanies() {
+        return companies;
+    }
+
+    public void setCompanies(List<String> companies) {
+        this.companies = companies;
     }
 }
